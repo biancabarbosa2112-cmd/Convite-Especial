@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Especial - Esthefany Martin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle, #1a1216 0%, #0a0709 100%);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Efeito de brilho de fundo */
+        .background-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: #d4af37;
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .card {
+            background: rgba(25, 20, 22, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7), inset 0 0 20px rgba(212, 175, 55, 0.05);
+            backdrop-filter: blur(10px);
+            z-index: 2;
+            animation: fadeIn 1.5s ease-out;
+            position: relative;
+        }
+
+        /* Detalhes de linhas douradas */
+        .card::before, .card::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #d4af37;
+        }
+        .card::before { top: 15px; left: 15px; border-right: none; border-bottom: none; border-top-left-radius: 8px;}
+        .card::after { bottom: 15px; right: 15px; border-left: none; border-top: none; border-bottom-right-radius: 8px;}
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #a693a0;
+            margin-bottom: 35px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: #e5e5e5;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .info-section {
+            background: rgba(212, 175, 55, 0.05);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        .info-block {
+            margin: 15px 0;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #d4af37;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .info-value.secret {
+            font-style: italic;
+            color: #dfb3bf;
+            font-weight: 400;
+            font-size: 1.1rem;
+            animation: pulseText 2s infinite;
+        }
+
+        /* Contagem Regressiva */
+        .countdown-container {
+            margin-bottom: 35px;
+        }
+
+        .countdown-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a693a0;
+            margin-bottom: 10px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 10px;
+            min-width: 65px;
+        }
+
+        .time-num {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            display: block;
+        }
+
+        .time-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            color: #a693a0;
+            letter-spacing: 1px;
+        }
+
+        /* Botão Interativo */
+        .btn-confirm {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #aa841b 100%);
+            color: #0a0709;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+            background: linear-gradient(135deg, #e5c048 0%, #bb9524 100%);
+        }
+
+        .btn-confirm:active {
+            transform: translateY(-1px);
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseText {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; text-shadow: 0 0 8px rgba(223, 179, 191, 0.4); }
+            100% { opacity: 0.7; }
+        }
+
+        @media (max-width: 400px) {
+            .card { padding: 30px 20px; }
+            h1 { font-size: 1.8rem; }
+            .time-box { min-width: 55px; padding: 8px; }
+            .time-num { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <div class="card">
+        <div class="subtitle">Você foi convidado(a)</div>
+        <h1>Esthefany Martin</h1>
+        <div class="tagline">Prepare-se para uma noite inesquecível e cheia de surpresas.</div>
+
+        <div class="info-section">
+            <div class="info-block">
+                <div class="info-label">Data</div>
+                <div class="info-value">20 de Junho</div>
+            </div>
+            <div class="info-block">
+                <div class="info-label">Horário</div>
+                <div class="info-value">19:30 hrs</div>
+            </div>
+            <div class="info-block">
+                <div class="info-label">Local</div>
+                <div class="info-value secret">✨ Será revelado após a confirmação ✨</div>
+            </div>
+        </div>
+
+        <div class="countdown-container">
+            <div class="countdown-title">O evento começa em:</div>
+            <div class="countdown" id="countdown">
+                <div class="time-box">
+                    <span class="time-num" id="days">00</span>
+                    <span class="time-label">Dias</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-num" id="hours">00</span>
+                    <span class="time-label">Horas</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-num" id="minutes">00</span>
+                    <span class="time-label">Min</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-num" id="seconds">00</span>
+                    <span class="time-label">Seg</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://wa.me/5511947339871?text=Ol%C3%A1%21%20Confirmo%20minha%20presen%C3%A7a%20no%20evento%20da%20Esthefany%20Martin.%20Me%20manda%20o%20local%3F" target="_blank" class="btn-confirm">
+            Confirmar Presença
+        </a>
+    </div>
+
+    <script>
+        // Configuração da data final (20 de Junho)
+        // Como o ano atual é 2026, definimos para 20 de Junho de 2026
+        const targetDate = new Date('June 20, 2026 19:30:00').getTime();
+
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            // Cálculos de tempo
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            // Atualizando o HTML com os valores corretos formatados com zero à esquerda
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+
+            // Se a data já passou
+            if (difference < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdown').innerHTML = "<div class='info-value' style='color:#d4af37;'>É hoje!</div>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
